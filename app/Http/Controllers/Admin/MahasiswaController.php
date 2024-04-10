@@ -1,0 +1,137 @@
+<?php
+
+namespace App\Http\Controllers\Admin;
+
+use App\Http\Controllers\Controller;
+use App\Models\Mahasiswa;
+use App\Models\User;
+use Illuminate\Http\Request;
+use RealRashid\SweetAlert\Facades\Alert;
+
+class MahasiswaController extends Controller
+{
+    /**
+     * Display a listing of the resource.
+     */
+    public function index()
+    {
+        $mahasiswas = Mahasiswa::orderBy('nama', 'ASC')->get();
+        return view('admin.mahasiswa.index', compact('mahasiswas'));
+    }
+
+    /**
+     * Show the form for creating a new resource.
+     */
+    public function create()
+    {
+        return view('admin.mahasiswa.create');
+    }
+
+    /**
+     * Store a newly created resource in storage.
+     */
+    public function store(Request $request)
+    {
+        $request->validate([
+            'nama' => 'required',
+            'nim' => 'required|unique:mahasiswa',
+            'kelas' => 'required',
+            'program_studi' => 'required',
+            'email' => 'required|email|unique:users'
+        ]);
+
+        $emailExists = User::where('email', $request->input('email'))->exists();
+        $nimExists = Mahasiswa::where('nim', $request->input('nim'))->exists();
+
+        try {
+            if (!$emailExists && !$nimExists) {
+                $user = User::create([
+                    'name' => $request->input('nama'),
+                    'email' => $request->input('email'),
+                    'password' => bcrypt($request->input('nim')),
+                ]);
+
+                Mahasiswa::create([
+                    'user_id' => $user->id,
+                    'nama' => $request->input('nama'),
+                    'nim' => $request->input('nim'),
+                    'kelas' => $request->input('kelas'),
+                    'program_studi' => $request->input('program_studi'),
+                ]);
+                Alert::toast('Data mahasiswa berhasil ditambahkan!', 'success');
+                return redirect()->back();
+            } else {
+                Alert::toast('Email atau NIM sudah ada dalam database!', 'error');
+                return redirect()->back();
+            }
+        } catch (\Throwable $th) {
+            Alert::toast('Something wrong!', 'error');
+            return redirect()->back();
+        }
+    }
+
+    /**
+     * Display the specified resource.
+     */
+    public function show(string $id)
+    {
+        //
+    }
+
+    /**
+     * Show the form for editing the specified resource.
+     */
+    public function edit(string $id)
+    {
+        $mahasiswa = Mahasiswa::findOrFail($id);
+        return view('admin.mahasiswa.edit', compact('mahasiswa'));
+    }
+
+    /**
+     * Update the specified resource in storage.
+     */
+    public function update(Request $request, string $id)
+    {
+        $mahasiswa = Mahasiswa::findOrFail($id);
+        $user = User::where('id', $mahasiswa->user_id)->first();
+
+        $request->validate([
+            'nama' => 'required',
+            'nim' => 'required|unique:mahasiswa,nim,' . $mahasiswa->id,
+            'kelas' => 'required',
+            'program_studi' => 'required',
+        ]);
+
+        try {
+            $user->update([
+                'name' => $request->input('nama'),
+            ]);
+
+            $mahasiswa->update([
+                'nama' => $request->input('nama'),
+                'nim' => $request->input('nim'),
+                'kelas' => $request->input('kelas'),
+                'program_studi' => $request->input('program_studi'),
+            ]);
+            Alert::toast('Data mahasiswa berhasil diperbarui!', 'success');
+            return redirect()->back();
+        } catch (\Throwable $th) {
+            Alert::toast('Something wrong!', 'error');
+            return redirect()->back();
+        }
+    }
+
+    /**
+     * Remove the specified resource from storage.
+     */
+    public function destroy(string $id)
+    {
+        $mahasiswa = Mahasiswa::findOrFail($id);
+        $user = User::where('id', $mahasiswa->user_id)->first();
+
+        $mahasiswa->delete();
+        $user->delete();
+        Alert::toast('Data mahasiswa berhasil dihapus!', 'success');
+        return redirect()->back();
+    }
+}

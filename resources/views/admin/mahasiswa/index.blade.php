@@ -1,0 +1,56 @@
+<x-app title="Mahasiswa">
+    <div class="page-heading">
+        <h3>Mahasiswa</h3>
+    </div>
+    <div class="page-content">
+        <section class="section">
+            <div class="card">
+                <div class="card-header">
+                    <div class="float-end">
+
+                        <a href="{{ route('mahasiswa.create') }}" class="btn btn-sm btn-primary"><i class="bi bi-plus"></i>
+                            Add</a>
+                    </div>
+                </div>
+                <div class="card-body">
+                    <table class="table table-striped" id="table1">
+                        <thead>
+                            <tr>
+                                <th>No</th>
+                                <th>NIM</th>
+                                <th>Nama</th>
+                                <th>Kelas</th>
+                                <th>Program Studi</th>
+                                <th>Aksi</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach ($mahasiswas as $mahasiswa)
+                                <tr>
+                                    <td>{{ $loop->iteration }}</td>
+                                    <td>{{ $mahasiswa->nim }}</td>
+                                    <td>{{ $mahasiswa->nama }}</td>
+                                    <td>{{ $mahasiswa->kelas }}</td>
+                                    <td>{{ $mahasiswa->program_studi }}</td>
+                                    <td>
+                                        <a href="{{ route('mahasiswa.edit', $mahasiswa->id) }}"
+                                            class="btn btn-sm btn-warning"><i class="bi bi-pencil"></i>
+                                            Edit</a>
+                                        <form action="{{ route('mahasiswa.destroy', $mahasiswa->id) }}" method="POST"
+                                            class="d-inline">
+                                            @csrf
+                                            @method('DELETE')
+                                            <button type="submit" class="btn btn-sm btn-danger"
+                                                onclick="return confirm('Yakin ingin menghapus data ini ?')"><i
+                                                    class="bi bi-trash"></i> Delete</button>
+                                        </form>
+                                    </td>
+                                </tr>
+                            @endforeach
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+    </div>
+</x-app>
