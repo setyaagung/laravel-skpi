@@ -6,9 +6,12 @@
         <section class="section">
             <div class="card">
                 <div class="card-header">
-                    <div class="float-end">
-
-                        <a href="{{ route('mahasiswa.create') }}" class="btn btn-sm btn-primary"><i class="bi bi-plus"></i>
+                    <h5 class="card-title">
+                        Data Mahasiswa
+                    </h5>
+                    <div class="float-end" style="margin-top: -35px;">
+                        <a href="{{ route('mahasiswa.create') }}" class="btn btn-sm btn-primary"><i
+                                class="bi bi-plus"></i>
                             Add</a>
                     </div>
                 </div>
