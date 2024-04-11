@@ -40,14 +40,14 @@
     @elseif (Auth::user()->role == 'mahasiswa' && Auth::user()->status == 1)
         <ul class="menu">
             <li class="sidebar-title">Menu</li>
-            <x-side-link :active="request()->routeIs('mahasiswa.home')">
-                <a href="{{ route('mahasiswa.home') }}" class="sidebar-link">
+            <x-side-link :active="request()->routeIs('home')">
+                <a href="{{ route('home') }}" class="sidebar-link">
                     <i class="bi bi-grid-fill"></i>
                     <span>Dashboard</span>
                 </a>
             </x-side-link>
-            <x-side-link>
-                <a href="#" class="sidebar-link">
+            <x-side-link :active="request()->routeIs('daftar-kegiatan')">
+                <a href="{{ route('daftar-kegiatan') }}" class="sidebar-link">
                     <i class="bi bi-hdd-stack-fill"></i>
                     <span>Daftar Kegiatan</span>
                 </a>
@@ -58,8 +58,8 @@
                     <span>Pengajuan SKPI</span>
                 </a>
             </x-side-link>
-            <x-side-link>
-                <a href="#" class="sidebar-link">
+            <x-side-link :active="request()->routeIs('cetak-skpi')">
+                <a href="{{ route('cetak-skpi') }}" class="sidebar-link">
                     <i class="bi bi-printer-fill"></i>
                     <span>Cetak SKPI</span>
                 </a>

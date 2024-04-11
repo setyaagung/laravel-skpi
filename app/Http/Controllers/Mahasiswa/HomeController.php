@@ -11,4 +11,14 @@ class HomeController extends Controller
     {
         return view('mahasiswa.home');
     }
+
+    public function daftar_kegiatan()
+    {
+        return view('mahasiswa.daftar-kegiatan');
+    }
+
+    public function cetak_skpi()
+    {
+        return view('mahasiswa.cetak-skpi');
+    }
 }

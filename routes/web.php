@@ -20,7 +20,9 @@ Route::post('/logout', [AuthController::class, 'logout'])->middleware('auth')->n
 
 //mahasiswa
 Route::prefix('mahasiswa')->middleware(['auth', 'role:mahasiswa'])->group(function () {
-    Route::get('/home', [HomeController::class, 'index'])->name('mahasiswa.home');
+    Route::get('/home', [HomeController::class, 'index'])->name('home');
+    Route::get('/daftar-kegiatan', [HomeController::class, 'daftar_kegiatan'])->name('daftar-kegiatan');
+    Route::get('/cetak-skpi', [HomeController::class, 'cetak_skpi'])->name('cetak-skpi');
 });
 
 //admin
