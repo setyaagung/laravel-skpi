@@ -14,16 +14,20 @@ return new class extends Migration
         Schema::create('kegiatan', function (Blueprint $table) {
             $table->id();
             $table->unsignedBigInteger('mahasiswa_id');
-            $table->string('kegiatan');
+            $table->text('judul');
             $table->string('tingkat');
             $table->string('partisipasi');
-            $table->text('judul_kegiatan');
+            $table->string('penyelenggara');
+            $table->string('tahun');
             $table->string('file');
             $table->string('url')->nullable();
             $table->string('status_pengajuan');
             $table->string('status_validasi');
             $table->text('komentar')->nullable();
             $table->timestamps();
+
+            $table->foreign('mahasiswa_id')->references('id')->on('mahasiswa')->onDelete('cascade');
+
         });
     }
 

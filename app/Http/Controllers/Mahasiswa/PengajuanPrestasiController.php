@@ -1,0 +1,53 @@
+<?php
+
+namespace App\Http\Controllers\Mahasiswa;
+
+use App\Http\Controllers\Controller;
+use App\Models\Mahasiswa;
+use App\Models\Prestasi;
+use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Storage;
+use RealRashid\SweetAlert\Facades\Alert;
+
+class PengajuanPrestasiController extends Controller
+{
+    public function store(Request $request){
+        $mahasiswa = Mahasiswa::where('user_id', Auth::user()->id)->first();
+        $request->validate([
+            'judul' => 'required',
+            'tingkat' => 'required',
+            'peringkat' => 'required',
+            'penyelenggara' => 'required',
+            'tahun' => 'required',
+            'file' => 'required|mimes:jpg,jpeg,png,pdf|max:1024'
+        ]);
+
+        $data = $request->all();
+        $data['mahasiswa_id'] = $mahasiswa->id;
+        $data['status_pengajuan'] = 'Pengajuan Baru';
+        $data['status_validasi'] = 'Menunggu Validasi';
+        try {
+            if($request->hasFile('file')){
+                $file = $request->file('file');
+                $fileName = time() . '_' . $file->getClientOriginalName();
+                $filePath = $file->store('mahasiswa/upload/prestasi', $fileName, 'public');
+                $data['file'] = $filePath;
+            }
+            //\dd($data);
+            Prestasi::create($data);
+            Alert::toast('Data prestasi berhasil diajukan!', 'success');
+            return redirect()->back();
+        } catch (\Throwable $th) {
+            Alert::toast('Something wrong!', 'error');
+            return redirect()->back();        }
+    }
+
+    public function destroy($id){
+        $prestasi = Prestasi::findOrFail($id);
+        Storage::delete($prestasi->file);
+        $prestasi->delete();
+        Alert::toast('Data prestasi berhasil dihapus!', 'success');
+        return redirect()->back();
+    }
+}

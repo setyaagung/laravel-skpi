@@ -6,6 +6,8 @@ use App\Http\Controllers\Admin\PengajuanController;
 use App\Http\Controllers\Admin\UserController;
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\Mahasiswa\HomeController;
+use App\Http\Controllers\Mahasiswa\PengajuanKegiatanController;
+use App\Http\Controllers\Mahasiswa\PengajuanPrestasiController;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', function () {
@@ -21,7 +23,14 @@ Route::post('/logout', [AuthController::class, 'logout'])->middleware('auth')->n
 //mahasiswa
 Route::prefix('mahasiswa')->middleware(['auth', 'role:mahasiswa'])->group(function () {
     Route::get('/home', [HomeController::class, 'index'])->name('home');
-    Route::get('/daftar-kegiatan', [HomeController::class, 'daftar_kegiatan'])->name('daftar-kegiatan');
+    Route::get('/daftar-pengajuan', [HomeController::class, 'daftar_pengajuan'])->name('daftar-pengajuan');
+    Route::get('/pengajuan-skpi', [HomeController::class, 'pengajuan_skpi'])->name('pengajuan-skpi');
+    //pengajuan kegiatan
+    Route::post('/pengajuan-kegiatan/store',[PengajuanKegiatanController::class,'store'])->name('pengajuan-kegiatan.store');
+    Route::delete('/pengajuan-kegiatan/destroy/{id}',[PengajuanKegiatanController::class,'destroy'])->name('pengajuan-kegiatan.destroy');
+    //pengajuan prestasi
+    Route::post('/pengajuan-prestasi/store',[PengajuanPrestasiController::class,'store'])->name('pengajuan-prestasi.store');
+    Route::delete('/pengajuan-prestasi/destroy/{id}',[PengajuanPrestasiController::class,'destroy'])->name('pengajuan-prestasi.destroy');
     Route::get('/cetak-skpi', [HomeController::class, 'cetak_skpi'])->name('cetak-skpi');
 });
 

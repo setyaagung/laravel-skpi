@@ -8,4 +8,19 @@ use Illuminate\Database\Eloquent\Model;
 class Kegiatan extends Model
 {
     use HasFactory;
+
+    protected $table = 'kegiatan';
+    protected $fillable = [
+            'mahasiswa_id',
+            'judul',
+            'tingkat',
+            'partisipasi',
+            'penyelenggara',
+            'tahun',
+            'file',
+            'url',
+            'status_pengajuan',
+            'status_validasi',
+            'komentar',
+    ];
 }
