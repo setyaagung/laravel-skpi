@@ -7,6 +7,7 @@ use App\Http\Controllers\Admin\UserController;
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\Mahasiswa\HomeController;
 use App\Http\Controllers\Mahasiswa\PengajuanKegiatanController;
+use App\Http\Controllers\Mahasiswa\PengajuanKompetensiController;
 use App\Http\Controllers\Mahasiswa\PengajuanPrestasiController;
 use Illuminate\Support\Facades\Route;
 
@@ -26,18 +27,28 @@ Route::prefix('mahasiswa')->middleware(['auth', 'role:mahasiswa'])->group(functi
     Route::get('/daftar-pengajuan', [HomeController::class, 'daftar_pengajuan'])->name('daftar-pengajuan');
     Route::get('/pengajuan-skpi', [HomeController::class, 'pengajuan_skpi'])->name('pengajuan-skpi');
     //pengajuan kegiatan
-    Route::post('/pengajuan-kegiatan/store',[PengajuanKegiatanController::class,'store'])->name('pengajuan-kegiatan.store');
-    Route::delete('/pengajuan-kegiatan/destroy/{id}',[PengajuanKegiatanController::class,'destroy'])->name('pengajuan-kegiatan.destroy');
+    Route::post('/pengajuan-kegiatan/store', [PengajuanKegiatanController::class, 'store'])->name('pengajuan-kegiatan.store');
+    Route::get('/pengajuan-kegiatan/edit/{id}', [PengajuanKegiatanController::class, 'edit'])->name('pengajuan-kegiatan.edit');
+    Route::patch('/pengajuan-kegiatan/update/{id}', [PengajuanKegiatanController::class, 'update'])->name('pengajuan-kegiatan.update');
+    Route::delete('/pengajuan-kegiatan/destroy/{id}', [PengajuanKegiatanController::class, 'destroy'])->name('pengajuan-kegiatan.destroy');
     //pengajuan prestasi
-    Route::post('/pengajuan-prestasi/store',[PengajuanPrestasiController::class,'store'])->name('pengajuan-prestasi.store');
-    Route::delete('/pengajuan-prestasi/destroy/{id}',[PengajuanPrestasiController::class,'destroy'])->name('pengajuan-prestasi.destroy');
+    Route::post('/pengajuan-prestasi/store', [PengajuanPrestasiController::class, 'store'])->name('pengajuan-prestasi.store');
+    Route::get('/pengajuan-prestasi/edit/{id}', [PengajuanPrestasiController::class, 'edit'])->name('pengajuan-prestasi.edit');
+    Route::patch('/pengajuan-prestasi/update/{id}', [PengajuanPrestasiController::class, 'update'])->name('pengajuan-prestasi.update');
+    Route::delete('/pengajuan-prestasi/destroy/{id}', [PengajuanPrestasiController::class, 'destroy'])->name('pengajuan-prestasi.destroy');
+    //pengajuan kompetensi
+    Route::post('/pengajuan-kompetensi/store', [PengajuanKompetensiController::class, 'store'])->name('pengajuan-kompetensi.store');
+    Route::get('/pengajuan-kompetensi/edit/{id}', [PengajuanKompetensiController::class, 'edit'])->name('pengajuan-kompetensi.edit');
+    Route::patch('/pengajuan-kompetensi/update/{id}', [PengajuanKompetensiController::class, 'update'])->name('pengajuan-kompetensi.update');
+    Route::delete('/pengajuan-kompetensi/destroy/{id}', [PengajuanKompetensiController::class, 'destroy'])->name('pengajuan-kompetensi.destroy');
+    //cetak
     Route::get('/cetak-skpi', [HomeController::class, 'cetak_skpi'])->name('cetak-skpi');
 });
 
 //admin
 Route::prefix('admin')->middleware(['auth', 'role:admin'])->group(function () {
     Route::get('/dashboard', [DashboardController::class, 'index'])->name('admin.dashboard');
-    Route::resource('pengajuan', PengajuanController::class);
+    Route::get('/pengajuan', [PengajuanController::class, 'index'])->name('pengajuan.index');
     Route::resource('mahasiswa', MahasiswaController::class);
     Route::resource('user', UserController::class);
 });

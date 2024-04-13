@@ -12,7 +12,8 @@ use RealRashid\SweetAlert\Facades\Alert;
 
 class PengajuanKegiatanController extends Controller
 {
-    public function store(Request $request){
+    public function store(Request $request)
+    {
         $mahasiswa = Mahasiswa::where('user_id', Auth::user()->id)->first();
         $request->validate([
             'judul' => 'required',
@@ -28,10 +29,9 @@ class PengajuanKegiatanController extends Controller
         $data['status_pengajuan'] = 'Pengajuan Baru';
         $data['status_validasi'] = 'Menunggu Validasi';
         try {
-            if($request->hasFile('file')){
+            if ($request->hasFile('file')) {
                 $file = $request->file('file');
-                $fileName = time() . '_' . $file->getClientOriginalName();
-                $filePath = $file->store('mahasiswa/upload/kegiatan', $fileName,'public');
+                $filePath = $file->store('mahasiswa/kegiatan', 'public');
                 $data['file'] = $filePath;
             }
             //\dd($data);
@@ -39,13 +39,56 @@ class PengajuanKegiatanController extends Controller
             Alert::toast('Data kegiatan berhasil diajukan!', 'success');
             return redirect()->back();
         } catch (\Throwable $th) {
-            Alert::toast('Something wrong!', 'error');
-            return redirect()->back();        }
+            Alert::toast($th->getMessage(), 'error');
+            return redirect()->back();
+        }
     }
 
-    public function destroy($id){
+    public function edit($id)
+    {
         $kegiatan = Kegiatan::findOrFail($id);
-        Storage::delete($kegiatan->file);
+        return view('mahasiswa.edit-pengajuan-kegiatan', \compact('kegiatan'));
+    }
+
+    public function update(Request $request, $id)
+    {
+        $kegiatan = Kegiatan::findOrFail($id);
+        $request->validate([
+            'judul' => 'required',
+            'tingkat' => 'required',
+            'partisipasi' => 'required',
+            'penyelenggara' => 'required',
+            'tahun' => 'required',
+            'file' => 'mimes:jpg,jpeg,png,pdf|max:1024'
+        ]);
+
+        $data = $request->all();
+        $data['mahasiswa_id'] = $kegiatan->mahasiswa_id;
+        $data['status_pengajuan'] = $kegiatan->status_pengajuan;
+        $data['status_validasi'] = $kegiatan->status_validasi;
+        try {
+            if ($request->hasFile('file')) {
+                Storage::delete('public/' . $kegiatan->file);
+                $file = $request->file('file');
+                $filePath = $file->store('mahasiswa/kegiatan', 'public');
+                $data['file'] = $filePath;
+            } else {
+                $data['file'] = $kegiatan->file;
+            }
+            //\dd($data);
+            $kegiatan->update($data);
+            Alert::toast('Data berhasil diperbarui!', 'success');
+            return redirect()->route('daftar-pengajuan');
+        } catch (\Throwable $th) {
+            Alert::toast($th->getMessage(), 'error');
+            return redirect()->back();
+        }
+    }
+
+    public function destroy($id)
+    {
+        $kegiatan = Kegiatan::findOrFail($id);
+        Storage::delete('public/' . $kegiatan->file);
         $kegiatan->delete();
         Alert::toast('Data kegiatan berhasil dihapus!', 'success');
         return redirect()->back();

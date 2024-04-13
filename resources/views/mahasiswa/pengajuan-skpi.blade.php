@@ -227,7 +227,8 @@
                         </form>
                     </div>
                     <div class="tab-pane fade" id="kompetensi" role="tabpanel" aria-labelledby="kompetensi-tab">
-                        <form action="#" method="POST" class="mt-4" enctype="multipart/form-data">
+                        <form action="{{ route('pengajuan-kompetensi.store') }}" method="POST" class="mt-4"
+                            enctype="multipart/form-data">
                             @csrf
                             <label class="badge bg-primary p-2" style="font-size: 16px;">Form Pengajuan
                                 Kompetensi</label>
@@ -249,8 +250,7 @@
                                         <label>Bidang <span class="text-danger">*</span></label>
                                         <input type="text" name="bidang" class="form-control @error('bidang')
                                             is-invalid
-                                        @enderror" value="{{ old('bidang') }}" placeholder="cth: Seminar Nasional"
-                                            required>
+                                        @enderror" value="{{ old('bidang') }}" placeholder="cth: Logistik" required>
                                         @error('bidang')
                                         <div class="invalid-feedback">
                                             {{ $message }}

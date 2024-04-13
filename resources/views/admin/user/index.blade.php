@@ -28,36 +28,36 @@
                         </thead>
                         <tbody>
                             @foreach ($users as $user)
-                                <tr>
-                                    <td>{{ $loop->iteration }}</td>
-                                    <td>{{ $user->name }}</td>
-                                    <td>{{ $user->email }}</td>
-                                    <td>{{ strtoupper($user->role) }}</td>
-                                    <td>
-                                        @if ($user->status == 1)
-                                            <span class="badge bg-success">
-                                                Aktif
-                                            </span>
-                                        @else
-                                            <span class="badge bg-danger">
-                                                Tidak Aktif
-                                            </span>
-                                        @endif
-                                    </td>
-                                    <td>
-                                        <a href="{{ route('user.edit', $user->id) }}" class="btn btn-sm btn-warning"><i
-                                                class="bi bi-pencil"></i>
-                                            Edit</a>
-                                        <form action="{{ route('user.destroy', $user->id) }}" method="POST"
-                                            class="d-inline">
-                                            @csrf
-                                            @method('DELETE')
-                                            <button type="submit" class="btn btn-sm btn-danger"
-                                                onclick="return confirm('Yakin ingin menghapus data ini ?')"><i
-                                                    class="bi bi-trash"></i> Delete</button>
-                                        </form>
-                                    </td>
-                                </tr>
+                            <tr>
+                                <td>{{ $loop->iteration }}</td>
+                                <td>{{ $user->name }}</td>
+                                <td>{{ $user->email }}</td>
+                                <td>{{ strtoupper($user->role) }}</td>
+                                <td>
+                                    @if ($user->status == 1)
+                                    <span class="badge bg-success">
+                                        Aktif
+                                    </span>
+                                    @else
+                                    <span class="badge bg-danger">
+                                        Tidak Aktif
+                                    </span>
+                                    @endif
+                                </td>
+                                <td>
+                                    <a href="{{ route('user.edit', $user->id) }}" class="btn btn-sm btn-warning"><i
+                                            class="bi bi-pencil"></i>
+                                        Edit</a>
+                                    <form action="{{ route('user.destroy', $user->id) }}" method="POST"
+                                        class="d-inline">
+                                        @csrf
+                                        @method('DELETE')
+                                        <button type="submit" class="btn btn-sm btn-danger"
+                                            onclick="return confirm('Yakin ingin menghapus data ini ?')"><i
+                                                class="bi bi-trash"></i> Delete</button>
+                                    </form>
+                                </td>
+                            </tr>
                             @endforeach
                         </tbody>
                     </table>
@@ -66,3 +66,8 @@
         </section>
     </div>
 </x-app>
+
+<link rel="stylesheet" href="{{ asset('assets/extensions/simple-datatables/style.css') }}">
+<link rel="stylesheet" href="{{ asset('assets/compiled/css/table-datatable.css') }}">
+<script src="{{ asset('assets/extensions/simple-datatables/umd/simple-datatables.js') }}"></script>
+<script src="{{ asset('assets/static/js/pages/simple-datatables.js') }}"></script>

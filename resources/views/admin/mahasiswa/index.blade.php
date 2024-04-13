@@ -29,26 +29,26 @@
                         </thead>
                         <tbody>
                             @foreach ($mahasiswas as $mahasiswa)
-                                <tr>
-                                    <td>{{ $loop->iteration }}</td>
-                                    <td>{{ $mahasiswa->nim }}</td>
-                                    <td>{{ $mahasiswa->nama }}</td>
-                                    <td>{{ $mahasiswa->kelas }}</td>
-                                    <td>{{ $mahasiswa->program_studi }}</td>
-                                    <td>
-                                        <a href="{{ route('mahasiswa.edit', $mahasiswa->id) }}"
-                                            class="btn btn-sm btn-warning"><i class="bi bi-pencil"></i>
-                                            Edit</a>
-                                        <form action="{{ route('mahasiswa.destroy', $mahasiswa->id) }}" method="POST"
-                                            class="d-inline">
-                                            @csrf
-                                            @method('DELETE')
-                                            <button type="submit" class="btn btn-sm btn-danger"
-                                                onclick="return confirm('Yakin ingin menghapus data ini ?')"><i
-                                                    class="bi bi-trash"></i> Delete</button>
-                                        </form>
-                                    </td>
-                                </tr>
+                            <tr>
+                                <td>{{ $loop->iteration }}</td>
+                                <td>{{ $mahasiswa->nim }}</td>
+                                <td>{{ $mahasiswa->nama }}</td>
+                                <td>{{ $mahasiswa->kelas }}</td>
+                                <td>{{ $mahasiswa->program_studi }}</td>
+                                <td>
+                                    <a href="{{ route('mahasiswa.edit', $mahasiswa->id) }}"
+                                        class="btn btn-sm btn-warning"><i class="bi bi-pencil"></i>
+                                        Edit</a>
+                                    <form action="{{ route('mahasiswa.destroy', $mahasiswa->id) }}" method="POST"
+                                        class="d-inline">
+                                        @csrf
+                                        @method('DELETE')
+                                        <button type="submit" class="btn btn-sm btn-danger"
+                                            onclick="return confirm('Yakin ingin menghapus data ini ?')"><i
+                                                class="bi bi-trash"></i> Delete</button>
+                                    </form>
+                                </td>
+                            </tr>
                             @endforeach
                         </tbody>
                     </table>
@@ -57,3 +57,8 @@
         </section>
     </div>
 </x-app>
+
+<link rel="stylesheet" href="{{ asset('assets/extensions/simple-datatables/style.css') }}">
+<link rel="stylesheet" href="{{ asset('assets/compiled/css/table-datatable.css') }}">
+<script src="{{ asset('assets/extensions/simple-datatables/umd/simple-datatables.js') }}"></script>
+<script src="{{ asset('assets/static/js/pages/simple-datatables.js') }}"></script>
