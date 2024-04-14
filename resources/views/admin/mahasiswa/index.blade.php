@@ -16,7 +16,7 @@
                     </div>
                 </div>
                 <div class="card-body">
-                    <table class="table table-striped" id="table1">
+                    <table class="table table-striped" id="table1" style="font-size: 14px;">
                         <thead>
                             <tr>
                                 <th>No</th>
@@ -31,7 +31,9 @@
                             @foreach ($mahasiswas as $mahasiswa)
                             <tr>
                                 <td>{{ $loop->iteration }}</td>
-                                <td>{{ $mahasiswa->nim }}</td>
+                                <td>
+                                    <a href="{{ route('mahasiswa.show',$mahasiswa->id) }}">{{ $mahasiswa->nim }}</a>
+                                </td>
                                 <td>{{ $mahasiswa->nama }}</td>
                                 <td>{{ $mahasiswa->kelas }}</td>
                                 <td>{{ $mahasiswa->program_studi }}</td>
@@ -58,7 +60,9 @@
     </div>
 </x-app>
 
-<link rel="stylesheet" href="{{ asset('assets/extensions/simple-datatables/style.css') }}">
-<link rel="stylesheet" href="{{ asset('assets/compiled/css/table-datatable.css') }}">
-<script src="{{ asset('assets/extensions/simple-datatables/umd/simple-datatables.js') }}"></script>
-<script src="{{ asset('assets/static/js/pages/simple-datatables.js') }}"></script>
+<link rel="stylesheet" href="{{ asset('assets/extensions/datatables.net-bs5/css/dataTables.bootstrap5.min.css') }}">
+<link rel="stylesheet" crossorigin href="{{ asset('assets/compiled/css/table-datatable-jquery.css') }}">
+<script src="{{ asset('assets/extensions/jquery/jquery.min.js') }}"></script>
+<script src="{{ asset('assets/extensions/datatables.net/js/jquery.dataTables.min.js') }}"></script>
+<script src="{{ asset('assets/extensions/datatables.net-bs5/js/dataTables.bootstrap5.min.js') }}"></script>
+<script src="{{ asset('assets/static/js/pages/datatables.js') }}"></script>

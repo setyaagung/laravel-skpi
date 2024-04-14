@@ -62,8 +62,14 @@ class PengajuanKompetensiController extends Controller
 
         $data = $request->all();
         $data['mahasiswa_id'] = $kompetensi->mahasiswa_id;
-        $data['status_pengajuan'] = $kompetensi->status_pengajuan;
-        $data['status_validasi'] = $kompetensi->status_validasi;
+        if ($kompetensi->status_validasi == 'Ditolak') {
+            $data['status_pengajuan'] = 'Revisi Pengajuan';
+            $data['status_validasi'] = 'Menunggu Validasi';
+            $data['komentar'] = null;
+        } else {
+            $data['status_pengajuan'] = $kompetensi->status_pengajuan;
+            $data['status_validasi'] = $kompetensi->status_validasi;
+        }
         try {
             if ($request->hasFile('file')) {
                 Storage::delete('public/' . $kompetensi->file);

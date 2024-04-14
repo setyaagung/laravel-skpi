@@ -75,7 +75,7 @@
                     <div class="card-body">
                         <div class="status">
                             @if ($kegiatan->status_validasi == 'Tervalidasi')
-                            <span class="badge bg-success p-2"><i class="bi bi-check-circle-fill"></i>{{
+                            <span class="badge bg-success p-2"><i class="bi bi-check-circle-fill"></i> {{
                                 $kegiatan->status_validasi
                                 }}</span>
                             <span class="badge bg-success p-2"><i class="bi bi-check-circle-fill"></i> {{
@@ -84,6 +84,11 @@
                             <span class="badge bg-info p-2"><i class="bi bi-send-fill"></i> {{
                                 $kegiatan->status_pengajuan
                                 }}</span>
+                            @if ($kegiatan->status_validasi == 'Ditolak')
+                            <span class="badge bg-danger p-2"><i class="bi bi-x"></i> {{
+                                $kegiatan->status_validasi
+                                }}</span>
+                            @endif
                             <span class="badge bg-info p-2"><i class="bi bi-send-fill"></i> {{
                                 \Carbon\Carbon::parse($kegiatan->updated_at)->isoFormat('D MMMM Y') }}</span>
                             @endif
@@ -128,6 +133,12 @@
                                     <div class="col-sm-3">URL</div>
                                     <div class="col-sm-9"><b>{{ $kegiatan->url }}</b></div>
                                 </div>
+                                @if ($kegiatan->komentar != null)
+                                <div class="row mb-1">
+                                    <div class="col-sm-3">Komentar</div>
+                                    <div class="col-sm-9">{{ $kegiatan->komentar }}</div>
+                                </div>
+                                @endif
                             </div>
                             <div class="col-sm-4 col-md-2">
                                 @if ($kegiatan->status_validasi != 'Tervalidasi')
@@ -190,7 +201,7 @@
                     <div class="card-body">
                         <div class="status">
                             @if ($prestasi->status_validasi == 'Tervalidasi')
-                            <span class="badge bg-success p-2"><i class="bi bi-check-circle-fill"></i>{{
+                            <span class="badge bg-success p-2"><i class="bi bi-check-circle-fill"></i> {{
                                 $prestasi->status_validasi
                                 }}</span>
                             <span class="badge bg-success p-2"><i class="bi bi-check-circle-fill"></i> {{
@@ -199,6 +210,11 @@
                             <span class="badge bg-info p-2"><i class="bi bi-send-fill"></i> {{
                                 $prestasi->status_pengajuan
                                 }}</span>
+                            @if ($prestasi->status_validasi == 'Ditolak')
+                            <span class="badge bg-danger p-2"><i class="bi bi-x"></i> {{
+                                $prestasi->status_validasi
+                                }}</span>
+                            @endif
                             <span class="badge bg-info p-2"><i class="bi bi-send-fill"></i> {{
                                 \Carbon\Carbon::parse($prestasi->updated_at)->isoFormat('D MMMM Y') }}</span>
                             @endif
@@ -243,6 +259,12 @@
                                     <div class="col-sm-3">URL</div>
                                     <div class="col-sm-9"><b>{{ $prestasi->url }}</b></div>
                                 </div>
+                                @if ($prestasi->komentar != null)
+                                <div class="row mb-1">
+                                    <div class="col-sm-3">Komentar</div>
+                                    <div class="col-sm-9">{{ $prestasi->komentar }}</div>
+                                </div>
+                                @endif
                             </div>
                             <div class="col-sm-4 col-md-2">
                                 @if ($prestasi->status_validasi != 'Tervalidasi')
@@ -304,7 +326,7 @@
                     <div class="card-body">
                         <div class="status">
                             @if ($kompetensi->status_validasi == 'Tervalidasi')
-                            <span class="badge bg-success p-2"><i class="bi bi-check-circle-fill"></i>{{
+                            <span class="badge bg-success p-2"><i class="bi bi-check-circle-fill"></i> {{
                                 $kompetensi->status_validasi
                                 }}</span>
                             <span class="badge bg-success p-2"><i class="bi bi-check-circle-fill"></i> {{
@@ -313,6 +335,11 @@
                             <span class="badge bg-info p-2"><i class="bi bi-send-fill"></i> {{
                                 $kompetensi->status_pengajuan
                                 }}</span>
+                            @if ($kompetensi->status_validasi == 'Ditolak')
+                            <span class="badge bg-danger p-2"><i class="bi bi-x"></i> {{
+                                $kompetensi->status_validasi
+                                }}</span>
+                            @endif
                             <span class="badge bg-info p-2"><i class="bi bi-send-fill"></i> {{
                                 \Carbon\Carbon::parse($kompetensi->updated_at)->isoFormat('D MMMM Y') }}</span>
                             @endif
@@ -356,6 +383,12 @@
                                     <div class="col-sm-3">URL</div>
                                     <div class="col-sm-9"><b>{{ $kompetensi->url }}</b></div>
                                 </div>
+                                @if ($kompetensi->komentar != null)
+                                <div class="row mb-1">
+                                    <div class="col-sm-3">Komentar</div>
+                                    <div class="col-sm-9">{{ $kompetensi->komentar }}</div>
+                                </div>
+                                @endif
                             </div>
                             <div class="col-sm-4 col-md-2">
                                 @if ($kompetensi->status_validasi != 'Tervalidasi')

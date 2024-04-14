@@ -64,8 +64,14 @@ class PengajuanKegiatanController extends Controller
 
         $data = $request->all();
         $data['mahasiswa_id'] = $kegiatan->mahasiswa_id;
-        $data['status_pengajuan'] = $kegiatan->status_pengajuan;
-        $data['status_validasi'] = $kegiatan->status_validasi;
+        if ($kegiatan->status_validasi == 'Ditolak') {
+            $data['status_pengajuan'] = 'Revisi Pengajuan';
+            $data['status_validasi'] = 'Menunggu Validasi';
+            $data['komentar'] = null;
+        } else {
+            $data['status_pengajuan'] = $kegiatan->status_pengajuan;
+            $data['status_validasi'] = $kegiatan->status_validasi;
+        }
         try {
             if ($request->hasFile('file')) {
                 Storage::delete('public/' . $kegiatan->file);

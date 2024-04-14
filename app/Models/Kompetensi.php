@@ -11,15 +11,20 @@ class Kompetensi extends Model
 
     protected $table = 'kompetensi';
     protected $fillable = [
-            'mahasiswa_id',
-            'judul',
-            'bidang',
-            'penyelenggara',
-            'tanggal_kelulusan',
-            'file',
-            'url',
-            'status_pengajuan',
-            'status_validasi',
-            'komentar'
+        'mahasiswa_id',
+        'judul',
+        'bidang',
+        'penyelenggara',
+        'tanggal_kelulusan',
+        'file',
+        'url',
+        'status_pengajuan',
+        'status_validasi',
+        'komentar'
     ];
+
+    public function mahasiswa()
+    {
+        return $this->belongsTo(Mahasiswa::class);
+    }
 }

@@ -11,16 +11,21 @@ class Kegiatan extends Model
 
     protected $table = 'kegiatan';
     protected $fillable = [
-            'mahasiswa_id',
-            'judul',
-            'tingkat',
-            'partisipasi',
-            'penyelenggara',
-            'tahun',
-            'file',
-            'url',
-            'status_pengajuan',
-            'status_validasi',
-            'komentar',
+        'mahasiswa_id',
+        'judul',
+        'tingkat',
+        'partisipasi',
+        'penyelenggara',
+        'tahun',
+        'file',
+        'url',
+        'status_pengajuan',
+        'status_validasi',
+        'komentar',
     ];
+
+    public function mahasiswa()
+    {
+        return $this->belongsTo(Mahasiswa::class);
+    }
 }

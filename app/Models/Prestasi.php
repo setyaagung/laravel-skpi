@@ -11,16 +11,21 @@ class Prestasi extends Model
 
     protected $table = 'prestasi';
     protected $fillable = [
-            'mahasiswa_id',
-            'judul',
-            'tingkat',
-            'peringkat',
-            'penyelenggara',
-            'tahun',
-            'file',
-            'url',
-            'status_pengajuan',
-            'status_validasi',
-            'komentar',
+        'mahasiswa_id',
+        'judul',
+        'tingkat',
+        'peringkat',
+        'penyelenggara',
+        'tahun',
+        'file',
+        'url',
+        'status_pengajuan',
+        'status_validasi',
+        'komentar',
     ];
+
+    public function mahasiswa()
+    {
+        return $this->belongsTo(Mahasiswa::class);
+    }
 }

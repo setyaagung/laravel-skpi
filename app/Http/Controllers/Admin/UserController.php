@@ -46,7 +46,7 @@ class UserController extends Controller
             Alert::toast('Data perngguna berhasil ditambahkan!', 'success');
             return redirect()->back();
         } catch (\Throwable $th) {
-            Alert::toast('Something wrong!', 'error');
+            Alert::toast($th->getMessage(), 'error');
             return redirect()->back();
         }
     }
@@ -78,12 +78,18 @@ class UserController extends Controller
         $request->validate([
             'name' => 'required',
             'email' => 'required|email|unique:users,email,' . $user->id,
+            'password' => 'nullable|min:8',
             'status' => 'required'
         ]);
 
         $data = $request->all();
 
         try {
+            if ($request->input('password')) {
+                $data['password'] = \bcrypt($request->input('password'));
+            } else {
+                $data['password'] = $user->password;
+            }
             $user->update($data);
             $mahasiswa->update([
                 'nama' => $request->input('name')
@@ -91,7 +97,7 @@ class UserController extends Controller
             Alert::toast('Data perngguna berhasil diperbarui!', 'success');
             return redirect()->back();
         } catch (\Throwable $th) {
-            Alert::toast('Something wrong!', 'error');
+            Alert::toast($th->getMessage(), 'error');
             return redirect()->back();
         }
     }

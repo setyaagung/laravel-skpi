@@ -8,11 +8,24 @@
                 <span>Dashboard</span>
             </a>
         </x-side-link>
-        <x-side-link :active="request()->routeIs('pengajuan.*')">
-            <a href="{{ route('pengajuan.index') }}" class="sidebar-link">
+        <x-side-link
+            class="sidebar-item has-sub {{ request()->routeIs('kegiatan.*') ? 'active':'' }} {{ request()->routeIs('prestasi.*') ? 'active':'' }} {{ request()->routeIs('kompetensi.*') ? 'active':'' }}">
+            <a href="#" class="sidebar-link">
                 <i class="bi bi-clipboard-fill"></i>
                 <span>Pengajuan SKPI</span>
             </a>
+            <ul
+                class="submenu {{ request()->routeIs('kegiatan.*') ? 'active':'' }} {{ request()->routeIs('prestasi.*') ? 'active':'' }} {{ request()->routeIs('kompetensi.*') ? 'active':'' }}">
+                <li class="submenu-item {{ request()->routeIs('kegiatan.*') ? 'active':'' }}">
+                    <a href=" {{ route('kegiatan.index') }}" class="submenu-link">Kegiatan</a>
+                </li>
+                <li class="submenu-item {{ request()->routeIs('prestasi.*') ? 'active':'' }}">
+                    <a href="{{ route('prestasi.index') }}" class="submenu-link">Prestasi</a>
+                </li>
+                <li class="submenu-item {{ request()->routeIs('kompetensi.*') ? 'active':'' }}">
+                    <a href="{{ route('kompetensi.index') }}" class="submenu-link">Kompetensi</a>
+                </li>
+            </ul>
         </x-side-link>
         <x-side-link :active="request()->routeIs('mahasiswa.*')">
             <a href="{{ route('mahasiswa.index') }}" class="sidebar-link">

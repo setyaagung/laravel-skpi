@@ -3,7 +3,10 @@
 namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
+use App\Models\Kegiatan;
+use App\Models\Kompetensi;
 use App\Models\Mahasiswa;
+use App\Models\Prestasi;
 use App\Models\User;
 use Illuminate\Http\Request;
 use RealRashid\SweetAlert\Facades\Alert;
@@ -65,7 +68,7 @@ class MahasiswaController extends Controller
                 return redirect()->back();
             }
         } catch (\Throwable $th) {
-            Alert::toast('Something wrong!', 'error');
+            Alert::toast($th->getMessage(), 'error');
             return redirect()->back();
         }
     }
@@ -75,7 +78,17 @@ class MahasiswaController extends Controller
      */
     public function show(string $id)
     {
-        //
+        $mahasiswa = Mahasiswa::findOrFail($id);
+        //count pengajuan
+        $countKegiatan = Kegiatan::where('mahasiswa_id', $mahasiswa->id)->where('status_validasi', 'Tervalidasi')->count();
+        $countPrestasi = Prestasi::where('mahasiswa_id', $mahasiswa->id)->where('status_validasi', 'Tervalidasi')->count();
+        $countKompetensi = Kompetensi::where('mahasiswa_id', $mahasiswa->id)->where('status_validasi', 'Tervalidasi')->count();
+        $count = $countKegiatan + $countPrestasi + $countKompetensi;
+        //looping data pengajuan
+        $kegiatans = Kegiatan::where('mahasiswa_id', $mahasiswa->id)->orderByRaw("status_validasi = 'Tervalidasi' DESC")->orderBy('created_at', 'DESC')->get();
+        $prestasis = Prestasi::where('mahasiswa_id', $mahasiswa->id)->orderByRaw("status_validasi = 'Tervalidasi' DESC")->orderBy('created_at', 'DESC')->get();
+        $kompetensis = Kompetensi::where('mahasiswa_id', $mahasiswa->id)->orderByRaw("status_validasi = 'Tervalidasi' DESC")->orderBy('created_at', 'DESC')->get();
+        return view('admin.mahasiswa.show', \compact('mahasiswa', 'kegiatans', 'prestasis', 'kompetensis', 'count'));
     }
 
     /**
@@ -116,7 +129,7 @@ class MahasiswaController extends Controller
             Alert::toast('Data mahasiswa berhasil diperbarui!', 'success');
             return redirect()->back();
         } catch (\Throwable $th) {
-            Alert::toast('Something wrong!', 'error');
+            Alert::toast($th->getMessage(), 'error');
             return redirect()->back();
         }
     }

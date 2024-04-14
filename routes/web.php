@@ -1,8 +1,11 @@
 <?php
 
 use App\Http\Controllers\Admin\DashboardController;
+use App\Http\Controllers\Admin\KegiatanController;
+use App\Http\Controllers\Admin\KompetensiController;
 use App\Http\Controllers\Admin\MahasiswaController;
 use App\Http\Controllers\Admin\PengajuanController;
+use App\Http\Controllers\Admin\PrestasiController;
 use App\Http\Controllers\Admin\UserController;
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\Mahasiswa\HomeController;
@@ -48,7 +51,11 @@ Route::prefix('mahasiswa')->middleware(['auth', 'role:mahasiswa'])->group(functi
 //admin
 Route::prefix('admin')->middleware(['auth', 'role:admin'])->group(function () {
     Route::get('/dashboard', [DashboardController::class, 'index'])->name('admin.dashboard');
-    Route::get('/pengajuan', [PengajuanController::class, 'index'])->name('pengajuan.index');
+    //pengajuan skpi
+    Route::resource('kegiatan', KegiatanController::class);
+    Route::resource('prestasi', PrestasiController::class);
+    Route::resource('kompetensi', KompetensiController::class);
+
     Route::resource('mahasiswa', MahasiswaController::class);
     Route::resource('user', UserController::class);
 });
