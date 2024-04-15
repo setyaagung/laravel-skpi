@@ -3,12 +3,16 @@
 namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
+use App\Imports\MahasiswaImport;
 use App\Models\Kegiatan;
 use App\Models\Kompetensi;
 use App\Models\Mahasiswa;
 use App\Models\Prestasi;
 use App\Models\User;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\DB;
+use Maatwebsite\Excel\Facades\Excel;
+use Maatwebsite\Excel\Validators\ValidationException;
 use RealRashid\SweetAlert\Facades\Alert;
 
 class MahasiswaController extends Controller
@@ -146,5 +150,23 @@ class MahasiswaController extends Controller
         $user->delete();
         Alert::toast('Data mahasiswa berhasil dihapus!', 'success');
         return redirect()->back();
+    }
+
+    public function import(Request $request)
+    {
+        $request->validate([
+            'file' => 'required|mimes:csv,xls,xlsx'
+        ]);
+        DB::beginTransaction();
+        try {
+            Excel::import(new MahasiswaImport, $request->file('file'));
+            DB::commit();
+            Alert::toast('Import data mahasiswa berhasil!', 'success');
+            return redirect()->back();
+        } catch (ValidationException $e) {
+            DB::rollBack();
+            Alert::toast($e->failures(), 'error');
+            return redirect()->back();
+        }
     }
 }

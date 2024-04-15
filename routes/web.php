@@ -55,7 +55,9 @@ Route::prefix('admin')->middleware(['auth', 'role:admin'])->group(function () {
     Route::resource('kegiatan', KegiatanController::class);
     Route::resource('prestasi', PrestasiController::class);
     Route::resource('kompetensi', KompetensiController::class);
-
+    //mahasiswa
     Route::resource('mahasiswa', MahasiswaController::class);
+    Route::post('/mahasiswa/import', [MahasiswaController::class, 'import'])->name('mahasiswa.import');
+    //pengguna
     Route::resource('user', UserController::class);
 });

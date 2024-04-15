@@ -10,6 +10,11 @@
                         Data Mahasiswa
                     </h5>
                     <div class="float-end" style="margin-top: -35px;">
+                        <!-- Button trigger modal -->
+                        <button type="button" class="btn btn-sm btn-success" data-bs-toggle="modal"
+                            data-bs-target="#importModal">
+                            <i class="bi bi-file-excel"></i> Import
+                        </button>
                         <a href="{{ route('mahasiswa.create') }}" class="btn btn-sm btn-primary"><i
                                 class="bi bi-plus"></i>
                             Add</a>
@@ -57,6 +62,39 @@
                 </div>
             </div>
         </section>
+    </div>
+    <!-- Modal -->
+    <div class="modal fade" id="importModal" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h1 class="modal-title fs-5" id="exampleModalLabel">Import Data Mahasiswa</h1>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <form action="{{ route('mahasiswa.import') }}" method="POST" enctype="multipart/form-data">
+                    @csrf
+                    <div class="modal-body">
+                        <div class="form-group">
+                            <label for="">File <a href="{{ asset('excel/format-import-mahasiswa.xlsx') }}"
+                                    style="font-size: 14px;" download> ( Format File)</a></label>
+                            <input type="file" class="form-control @error('file')
+                                is-invalid
+                            @enderror" name="file" required>
+                            @error('file')
+                            <div class="invalid-feedback">
+                                {{ $message }}
+                            </div>
+                            @enderror
+                        </div>
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-secondary btn-sm" data-bs-dismiss="modal"><i
+                                class="bi bi-x"></i> Close</button>
+                        <button type="submit" class="btn btn-success btn-sm"><i class="bi bi-check"></i> Import</button>
+                    </div>
+                </form>
+            </div>
+        </div>
     </div>
 </x-app>
 
