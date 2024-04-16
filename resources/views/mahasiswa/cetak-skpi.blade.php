@@ -11,18 +11,36 @@
                         <label class="text-md">{{ $mahasiswa->nim }}</label><br><br>
                         <label class="text-xs text-muted" style="font-size: 13px;">Nama Mahasiswa</label><br>
                         <label class="text-md">{{ strtoupper($mahasiswa->nama) }}</label><br><br>
-                    </div>
-                    <div class="col-sm-6">
+                        <label class="text-xs text-muted" style="font-size: 13px;">Tempat/Tanggal Lahir</label><br>
+                        <label class="text-md">{{ $mahasiswa->tempat_lahir }}, {{
+                            \Carbon\Carbon::parse($mahasiswa->tanggal_lahir)->isoFormat('D MMMM Y') }}</label><br><br>
                         <label class="text-xs text-muted" style="font-size: 13px;">Kelas</label><br>
                         <label class="text-md">{{ $mahasiswa->kelas }}</label><br><br>
+                    </div>
+                    <div class="col-sm-6">
                         <label class="text-xs text-muted" style="font-size: 13px;">Program Studi</label><br>
                         <label class="text-md">{{ $mahasiswa->program_studi }}</label><br><br>
+                        <label class="text-xs text-muted" style="font-size: 13px;">Nomor Ijazah</label><br>
+                        <label class="text-md">
+                            @if ($mahasiswa->nomor_ijazah)
+                            {{ $mahasiswa->nomor_ijazah }}
+                            @else
+                            -
+                            @endif
+                        </label><br><br>
+                        <label class="text-xs text-muted" style="font-size: 13px;">Tanggal Kelulusan</label><br>
+                        <label class="text-md">
+                            @if ($mahasiswa->tanggal_kelulusan)
+                            {{ \Carbon\Carbon::parse($mahasiswa->tanggal_kelulusan)->isoFormat('D MMMM Y') }}
+                            @else
+                            -
+                            @endif
+                        </label><br><br>
                     </div>
                 </div>
                 <div class="alert alert-warning">
-                    <i class="fa fa-frown-o"></i> <span class="">Anda belum dapat mengakses menu ini jika total nilai
-                        SKP
-                        yang anda peroleh <b>kurang dari 75</b></span>
+                    <i class="fa fa-frown-o"></i> <span class="">Anda belum dapat mengakses menu ini jika nomor ijazah
+                        dan tanggal kelulusan <b>belum diinputkan BAAK</b></span>
                 </div>
             </div>
         </div>

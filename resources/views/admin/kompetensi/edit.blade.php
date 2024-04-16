@@ -38,6 +38,18 @@
                                 @enderror
                             </div>
                             <div class="form-group">
+                                <label>Judul Kompetensi (English)<span class="text-danger">*</span></label>
+                                <input type="text" name="judul_english" class="form-control @error('judul_english')
+                                            is-invalid
+                                        @enderror" value="{{ $kompetensi->judul_english }}"
+                                    placeholder="cth: Seminar Nasional" required disabled>
+                                @error('judul_english')
+                                <div class="invalid-feedback">
+                                    {{ $message }}
+                                </div>
+                                @enderror
+                            </div>
+                            <div class="form-group">
                                 <label>Bidang <span class="text-danger">*</span></label>
                                 <input type="text" name="bidang" class="form-control @error('bidang')
                                             is-invalid

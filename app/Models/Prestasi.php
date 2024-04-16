@@ -13,6 +13,7 @@ class Prestasi extends Model
     protected $fillable = [
         'mahasiswa_id',
         'judul',
+        'judul_english',
         'tingkat',
         'peringkat',
         'penyelenggara',

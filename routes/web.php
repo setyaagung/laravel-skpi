@@ -8,6 +8,7 @@ use App\Http\Controllers\Admin\PengajuanController;
 use App\Http\Controllers\Admin\PrestasiController;
 use App\Http\Controllers\Admin\UserController;
 use App\Http\Controllers\AuthController;
+use App\Http\Controllers\Mahasiswa\CetakSKPIController;
 use App\Http\Controllers\Mahasiswa\HomeController;
 use App\Http\Controllers\Mahasiswa\PengajuanKegiatanController;
 use App\Http\Controllers\Mahasiswa\PengajuanKompetensiController;
@@ -45,7 +46,8 @@ Route::prefix('mahasiswa')->middleware(['auth', 'role:mahasiswa'])->group(functi
     Route::patch('/pengajuan-kompetensi/update/{id}', [PengajuanKompetensiController::class, 'update'])->name('pengajuan-kompetensi.update');
     Route::delete('/pengajuan-kompetensi/destroy/{id}', [PengajuanKompetensiController::class, 'destroy'])->name('pengajuan-kompetensi.destroy');
     //cetak
-    Route::get('/cetak-skpi', [HomeController::class, 'cetak_skpi'])->name('cetak-skpi');
+    Route::get('/cetak-skpi', [CetakSKPIController::class, 'index'])->name('cetak-skpi');
+    Route::get('/cetak-skpi/pdf', [CetakSKPIController::class, 'pdf'])->name('cetak-skpi.pdf');
 });
 
 //admin

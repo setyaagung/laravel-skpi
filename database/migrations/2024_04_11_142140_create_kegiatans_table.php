@@ -15,6 +15,7 @@ return new class extends Migration
             $table->id();
             $table->unsignedBigInteger('mahasiswa_id');
             $table->text('judul');
+            $table->text('judul_english');
             $table->string('tingkat');
             $table->string('partisipasi');
             $table->string('penyelenggara');
@@ -27,7 +28,6 @@ return new class extends Migration
             $table->timestamps();
 
             $table->foreign('mahasiswa_id')->references('id')->on('mahasiswa')->onDelete('cascade');
-
         });
     }
 

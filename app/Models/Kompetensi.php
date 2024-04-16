@@ -13,6 +13,7 @@ class Kompetensi extends Model
     protected $fillable = [
         'mahasiswa_id',
         'judul',
+        'judul_english',
         'bidang',
         'penyelenggara',
         'tanggal_kelulusan',

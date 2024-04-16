@@ -13,6 +13,7 @@ class Kegiatan extends Model
     protected $fillable = [
         'mahasiswa_id',
         'judul',
+        'judul_english',
         'tingkat',
         'partisipasi',
         'penyelenggara',

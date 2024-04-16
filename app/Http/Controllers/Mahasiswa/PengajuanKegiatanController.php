@@ -17,6 +17,7 @@ class PengajuanKegiatanController extends Controller
         $mahasiswa = Mahasiswa::where('user_id', Auth::user()->id)->first();
         $request->validate([
             'judul' => 'required',
+            'judul_english' => 'required',
             'tingkat' => 'required',
             'partisipasi' => 'required',
             'penyelenggara' => 'required',
@@ -55,6 +56,7 @@ class PengajuanKegiatanController extends Controller
         $kegiatan = Kegiatan::findOrFail($id);
         $request->validate([
             'judul' => 'required',
+            'judul_english' => 'required',
             'tingkat' => 'required',
             'partisipasi' => 'required',
             'penyelenggara' => 'required',

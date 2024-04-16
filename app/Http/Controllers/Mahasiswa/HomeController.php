@@ -70,10 +70,4 @@ class HomeController extends Controller
             return redirect()->back();
         }
     }
-
-    public function cetak_skpi()
-    {
-        $mahasiswa = Mahasiswa::where('user_id', Auth::user()->id)->first();
-        return view('mahasiswa.cetak-skpi', \compact('mahasiswa'));
-    }
 }

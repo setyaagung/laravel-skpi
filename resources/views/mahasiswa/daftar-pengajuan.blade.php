@@ -103,7 +103,10 @@
                                 </div>
                                 <div class="row mb-1">
                                     <div class="col-sm-3">Judul Kegiatan</div>
-                                    <div class="col-sm-9"><b>{{ $kegiatan->judul }}</b></div>
+                                    <div class="col-sm-9">
+                                        <b>{{ $kegiatan->judul }}</b><br>
+                                        <i style="font-size: 13px;">{{ $kegiatan->judul_english }}</i>
+                                    </div>
                                 </div>
                                 <div class="row mb-1">
                                     <div class="col-sm-3">Tingkat</div>
@@ -229,7 +232,10 @@
                                 </div>
                                 <div class="row mb-1">
                                     <div class="col-sm-3">Judul Prestasi</div>
-                                    <div class="col-sm-9"><b>{{ $prestasi->judul }}</b></div>
+                                    <div class="col-sm-9">
+                                        <b>{{ $prestasi->judul }}</b><br>
+                                        <i style="font-size: 13px;">{{ $prestasi->judul_english }}</i>
+                                    </div>
                                 </div>
                                 <div class="row mb-1">
                                     <div class="col-sm-3">Tingkat</div>
@@ -354,7 +360,10 @@
                                 </div>
                                 <div class="row mb-1">
                                     <div class="col-sm-3">Judul Kompetensi</div>
-                                    <div class="col-sm-9"><b>{{ $kompetensi->judul }}</b></div>
+                                    <div class="col-sm-9">
+                                        <b>{{ $kompetensi->judul }}</b><br>
+                                        <i style="font-size: 13px;">{{ $kompetensi->judul_english }}</i>
+                                    </div>
                                 </div>
                                 <div class="row mb-1">
                                     <div class="col-sm-3">Bidang</div>

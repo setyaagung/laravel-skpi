@@ -16,8 +16,12 @@ return new class extends Migration
             $table->unsignedBigInteger('user_id');
             $table->string('nim')->unique();
             $table->string('nama');
+            $table->string('tempat_lahir');
+            $table->date('tanggal_lahir');
             $table->string('kelas');
             $table->string('program_studi');
+            $table->string('nomor_ijazah')->nullable()->unique();
+            $table->date('tanggal_kelulusan')->nullable();
             $table->timestamps();
 
             $table->foreign('user_id')->references('id')->on('users')->onDelete('cascade');

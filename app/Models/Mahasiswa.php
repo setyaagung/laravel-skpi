@@ -10,5 +10,15 @@ class Mahasiswa extends Model
     use HasFactory;
 
     protected $table = 'mahasiswa';
-    protected $fillable = ['user_id', 'nama', 'nim', 'kelas', 'program_studi'];
+    protected $fillable = [
+        'user_id',
+        'nama',
+        'nim',
+        'tempat_lahir',
+        'tanggal_lahir',
+        'kelas',
+        'program_studi',
+        'nomor_ijazah',
+        'tanggal_kelulusan'
+    ];
 }

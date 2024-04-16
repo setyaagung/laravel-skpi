@@ -17,6 +17,7 @@ class PengajuanKompetensiController extends Controller
         $mahasiswa = Mahasiswa::where('user_id', Auth::user()->id)->first();
         $request->validate([
             'judul' => 'required',
+            'judul_english' => 'required',
             'bidang' => 'required',
             'penyelenggara' => 'required',
             'tanggal_kelulusan' => 'required|date',
@@ -54,6 +55,7 @@ class PengajuanKompetensiController extends Controller
         $kompetensi = Kompetensi::findOrFail($id);
         $request->validate([
             'judul' => 'required',
+            'judul_english' => 'required',
             'bidang' => 'required',
             'penyelenggara' => 'required',
             'tanggal_kelulusan' => 'required|date',

@@ -46,6 +46,18 @@
                                         @enderror
                                     </div>
                                     <div class="form-group">
+                                        <label>Judul Kegiatan (English)<span class="text-danger">*</span></label>
+                                        <input type="text" name="judul_english" class="form-control @error('judul_english')
+                                            is-invalid
+                                        @enderror" value="{{ old('judul_english') }}"
+                                            placeholder="cth: International Workshop" required>
+                                        @error('judul_english')
+                                        <div class="invalid-feedback">
+                                            {{ $message }}
+                                        </div>
+                                        @enderror
+                                    </div>
+                                    <div class="form-group">
                                         <label>Tingkat <span class="text-danger">*</span></label>
                                         <select name="tingkat" class="form-control @error('tingkat')
                                             is-invalid
@@ -77,6 +89,8 @@
                                         </div>
                                         @enderror
                                     </div>
+                                </div>
+                                <div class="col-md-6">
                                     <div class="form-group">
                                         <label>Penyelenggara <span class="text-danger">*</span></label>
                                         <input type="text" name="penyelenggara" class="form-control @error('penyelenggara')
@@ -89,8 +103,6 @@
                                         </div>
                                         @enderror
                                     </div>
-                                </div>
-                                <div class="col-md-6">
                                     <div class="form-group">
                                         <label>Tahun <span class="text-danger">*</span></label>
                                         <input type="text" name="tahun" class="form-control @error('tahun')
@@ -146,6 +158,18 @@
                                         @enderror
                                     </div>
                                     <div class="form-group">
+                                        <label>Judul Prestasi (English)<span class="text-danger">*</span></label>
+                                        <input type="text" name="judul_english" class="form-control @error('judul_english')
+                                            is-invalid
+                                        @enderror" value="{{ old('judul_english') }}"
+                                            placeholder="cth: International Robotics Students" required>
+                                        @error('judul_english')
+                                        <div class="invalid-feedback">
+                                            {{ $message }}
+                                        </div>
+                                        @enderror
+                                    </div>
+                                    <div class="form-group">
                                         <label>Tingkat <span class="text-danger">*</span></label>
                                         <select name="tingkat" class="form-control @error('tingkat')
                                             is-invalid
@@ -177,6 +201,8 @@
                                         </div>
                                         @enderror
                                     </div>
+                                </div>
+                                <div class="col-md-6">
                                     <div class="form-group">
                                         <label>Penyelenggara <span class="text-danger">*</span></label>
                                         <input type="text" name="penyelenggara" class="form-control @error('penyelenggara')
@@ -189,8 +215,6 @@
                                         </div>
                                         @enderror
                                     </div>
-                                </div>
-                                <div class="col-md-6">
                                     <div class="form-group">
                                         <label>Tahun <span class="text-danger">*</span></label>
                                         <input type="text" name="tahun" class="form-control @error('tahun')
@@ -241,6 +265,18 @@
                                         @enderror" value="{{ old('judul') }}" placeholder="cth: Seminar Nasional"
                                             required>
                                         @error('judul')
+                                        <div class="invalid-feedback">
+                                            {{ $message }}
+                                        </div>
+                                        @enderror
+                                    </div>
+                                    <div class="form-group">
+                                        <label>Judul Kompetensi (English)<span class="text-danger">*</span></label>
+                                        <input type="text" name="judul_english" class="form-control @error('judul_english')
+                                            is-invalid
+                                        @enderror" value="{{ old('judul_english') }}"
+                                            placeholder="cth: International Competition" required>
+                                        @error('judul_english')
                                         <div class="invalid-feedback">
                                             {{ $message }}
                                         </div>

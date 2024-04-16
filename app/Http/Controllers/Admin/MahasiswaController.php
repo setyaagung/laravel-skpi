@@ -42,8 +42,12 @@ class MahasiswaController extends Controller
         $request->validate([
             'nama' => 'required',
             'nim' => 'required|unique:mahasiswa',
+            'tempat_lahir' => 'required',
+            'tanggal_lahir' => 'required|date',
             'kelas' => 'required',
             'program_studi' => 'required',
+            'nomor_ijazah' => 'nullable|unique:mahasiswa',
+            'tanggal_kelulusan' => 'nullable|date',
             'email' => 'required|email|unique:users'
         ]);
 
@@ -62,8 +66,12 @@ class MahasiswaController extends Controller
                     'user_id' => $user->id,
                     'nama' => $request->input('nama'),
                     'nim' => $request->input('nim'),
+                    'tempat_lahir' => $request->input('tempat_lahir'),
+                    'tanggal_lahir' => $request->input('tanggal_lahir'),
                     'kelas' => $request->input('kelas'),
                     'program_studi' => $request->input('program_studi'),
+                    'nomor_ijazah' => $request->input('nomor_ijazah'),
+                    'tanggal_kelulusan' => $request->input('tanggal_kelulusan')
                 ]);
                 Alert::toast('Data mahasiswa berhasil ditambahkan!', 'success');
                 return redirect()->back();
@@ -115,8 +123,12 @@ class MahasiswaController extends Controller
         $request->validate([
             'nama' => 'required',
             'nim' => 'required|unique:mahasiswa,nim,' . $mahasiswa->id,
+            'tempat_lahir' => 'required',
+            'tanggal_lahir' => 'required|date',
             'kelas' => 'required',
             'program_studi' => 'required',
+            'nomor_ijazah' => 'nullable|unique:mahasiswa,nomor_ijazah,' . $mahasiswa->id,
+            'tanggal_kelulusan' => 'nullable|date',
         ]);
 
         try {
@@ -127,8 +139,12 @@ class MahasiswaController extends Controller
             $mahasiswa->update([
                 'nama' => $request->input('nama'),
                 'nim' => $request->input('nim'),
+                'tempat_lahir' => $request->input('tempat_lahir'),
+                'tanggal_lahir' => $request->input('tanggal_lahir'),
                 'kelas' => $request->input('kelas'),
                 'program_studi' => $request->input('program_studi'),
+                'nomor_ijazah' => $request->input('nomor_ijazah'),
+                'tanggal_kelulusan' => $request->input('tanggal_kelulusan')
             ]);
             Alert::toast('Data mahasiswa berhasil diperbarui!', 'success');
             return redirect()->back();

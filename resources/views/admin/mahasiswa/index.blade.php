@@ -75,7 +75,7 @@
                     @csrf
                     <div class="modal-body">
                         <div class="form-group">
-                            <label for="">File <a href="{{ asset('excel/format-import-mahasiswa.xlsx') }}"
+                            <label>File <a href="{{ asset('excel/format-import-mahasiswa.xlsx') }}"
                                     style="font-size: 14px;" download> ( Format File)</a></label>
                             <input type="file" class="form-control @error('file')
                                 is-invalid

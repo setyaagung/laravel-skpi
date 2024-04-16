@@ -15,6 +15,7 @@ return new class extends Migration
             $table->id();
             $table->unsignedBigInteger('mahasiswa_id');
             $table->string('judul');
+            $table->text('judul_english');
             $table->string('tingkat');
             $table->string('peringkat');
             $table->string('penyelenggara');
