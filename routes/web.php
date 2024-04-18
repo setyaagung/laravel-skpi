@@ -60,6 +60,8 @@ Route::prefix('admin')->middleware(['auth', 'role:admin'])->group(function () {
     //mahasiswa
     Route::resource('mahasiswa', MahasiswaController::class);
     Route::post('/mahasiswa/import', [MahasiswaController::class, 'import'])->name('mahasiswa.import');
+    Route::get('/mahasiswa/{id}/cetak-skpi', [MahasiswaController::class, 'cetak_skpi'])->name('mahasiswa.cetak-skpi');
+
     //pengguna
     Route::resource('user', UserController::class);
 });

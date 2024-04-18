@@ -9,6 +9,7 @@ use App\Models\Kompetensi;
 use App\Models\Mahasiswa;
 use App\Models\Prestasi;
 use App\Models\User;
+use Barryvdh\DomPDF\Facade\Pdf;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 use Maatwebsite\Excel\Facades\Excel;
@@ -184,5 +185,15 @@ class MahasiswaController extends Controller
             Alert::toast($e->failures(), 'error');
             return redirect()->back();
         }
+    }
+
+    public function cetak_skpi($id)
+    {
+        $mahasiswa = Mahasiswa::findOrFail($id);
+        $kegiatans = Kegiatan::where('mahasiswa_id', $mahasiswa->id)->where('status_validasi', 'Tervalidasi')->get();
+        $prestasis = Prestasi::where('mahasiswa_id', $mahasiswa->id)->where('status_validasi', 'Tervalidasi')->get();
+        $kompetensis = Kompetensi::where('mahasiswa_id', $mahasiswa->id)->where('status_validasi', 'Tervalidasi')->get();
+        $pdf = Pdf::loadView('admin.mahasiswa.cetak-skpi-pdf', \compact('mahasiswa', 'kegiatans', 'prestasis', 'kompetensis'))->setPaper('a4');
+        return $pdf->stream();
     }
 }

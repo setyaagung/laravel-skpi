@@ -31,6 +31,10 @@
                 <i class="bi bi-clipboard-fill"></i><span class="text-dark" style="font-size: 14px;"> Daftar
                     Pengajuan</span>
                 <div class="float-end">
+                    @if ($mahasiswa->nomor_ijazah && $mahasiswa->tanggal_kelulusan)
+                    <a href="{{ route('mahasiswa.cetak-skpi',$mahasiswa->id) }}" class="btn btn-sm btn-danger"
+                        target="_blank"><i class="bi bi-file-pdf-fill"></i> Cetak SKPI</a>
+                    @endif
                     <a href="{{ route('mahasiswa.index') }}" class="btn btn-sm btn-light"><i
                             class="bi bi-arrow-left"></i> Back</a>
                 </div>

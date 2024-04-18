@@ -38,10 +38,15 @@
                         </label><br><br>
                     </div>
                 </div>
+                @if ($mahasiswa->nomor_ijazah && $mahasiswa->tanggal_kelulusan)
+                <a href="{{ route('cetak-skpi.pdf') }}" class="btn btn-sm btn-danger" target="_blank"><i
+                        class="bi bi-file-pdf-fill"></i> Cetak SKPI</a>
+                @else
                 <div class="alert alert-warning">
                     <i class="fa fa-frown-o"></i> <span class="">Anda belum dapat mengakses menu ini jika nomor ijazah
                         dan tanggal kelulusan <b>belum diinputkan BAAK</b></span>
                 </div>
+                @endif
             </div>
         </div>
     </div>

@@ -18,19 +18,17 @@
                         <li><b>Menunggu Validasi</b>, mahasiswa baru saja melakukan pengajuan/revisi dan menunggu
                             pengajuan diverifikasi dan divalidasi admin baak;</li>
                         <li><b>Tervalidasi</b>, pengajuan SKPI diterima dan sudah divalidasi oleh admin baak;</li>
-                        <li><b>Ditolak</b>, pengajuan SKPI ditolak (perhatikan komentar pada <b>Histori Ajuan</b>)</li>
+                        <li><b>Ditolak</b>, pengajuan SKPI ditolak (perhatikan komentar nya)</li>
                     </ul>
                     <li>Pada <b>Timeline Ajuan</b> (2 dots), mahasiswa hanya dapat melakukan
                         edit ajuan apabila :</li>
                     <ul>
                         <li>Baru saja mengirim pengajuan baru;</li>
-                        <li>pengajuan dikembalikan;</li>
+                        <li>pengajuan dikembalikan/ditolak;</li>
                         <li>Baru saja mengirim revisi ajuan</li>
                     </ul>
                     <li>Setelah mengirim revisi ajuan, status pada <b>Timeline Ajuan</b> akan menjadi <i
                             class="font-bold">Menunggu Validasi</i></li>
-                    <li>Di dalam <b>Histori Ajuan</b> urutan komentar dari bawah keatas</li>
-                    <li>komentar terbaru ada di urutan paling atas</li>
                     <li>Total SKP baru akan tampil apabila status ajuan sudah <i class="font-bold">diterima</i> oleh
                         admin baak</li>
                     <li><b>Judul</b> yang dituliskan oleh mahasiswa adalah yang akan ditampilkan pada cetakan
