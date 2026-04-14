@@ -15,15 +15,15 @@ use App\Http\Controllers\Mahasiswa\PengajuanKompetensiController;
 use App\Http\Controllers\Mahasiswa\PengajuanPrestasiController;
 use Illuminate\Support\Facades\Route;
 
-Route::get('/', function () {
-    return view('welcome');
-});
+//Route::get('/', function () {
+//    return view('welcome');
+//});
+
+Route::get('/', [AuthController::class, 'login'])->middleware('guest')->name('login');
 
 Route::get('/login', [AuthController::class, 'login'])->middleware('guest')->name('login');
 Route::post('/login', [AuthController::class, 'store'])->middleware('guest')->name('login.store');
 Route::post('/logout', [AuthController::class, 'logout'])->middleware('auth')->name('logout');
-
-
 
 //mahasiswa
 Route::prefix('mahasiswa')->middleware(['auth', 'role:mahasiswa'])->group(function () {
